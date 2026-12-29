@@ -44,6 +44,12 @@ export function serializeNumber (n, { precision = 16, unit }) {
  * @param {any} n - Value to check
  * @returns {n is null}
  */
+/**
+ * VerifyScript contract.
+ * @param {unknown} n
+ * @returns {n is null}
+ * @ensures result === (n === null)
+ */
 export function isNone (n) {
 	return n === null;
 }
@@ -52,6 +58,13 @@ export function isNone (n) {
  * Replace none values with 0
  * @param {number | null} n
  * @returns {number}
+ */
+/**
+ * VerifyScript contract.
+ * @param {number | null} n
+ * @returns {number}
+ * @ensures n !== null || result === 0
+ * @ensures n === null || Object.is(result, n)
  */
 export function skipNone (n) {
 	return isNone(n) ? 0 : n;
@@ -132,6 +145,17 @@ export function mapRange (from, to, value) {
  * @param {number} val the value to return if it is between min and max
  * @param {number} max maximum value to return
  */
+/**
+ * VerifyScript contract.
+ * @param {number} min
+ * @param {number} val
+ * @param {number} max
+ * @returns {number}
+ * @requires min <= max
+ * @requires !Number.isNaN(val)
+ * @ensures min <= result && result <= max
+ * @ensures val < min || val > max || result === val
+ */
 export function clamp (min, val, max) {
 	return Math.max(Math.min(max, val), min);
 }
@@ -140,6 +164,17 @@ export function clamp (min, val, max) {
  * Copy sign of one value to another.
  * @param {number} to - Number to copy sign to
  * @param {number} from - Number to copy sign from
+ */
+/**
+ * VerifyScript contract.
+ * @param {number} to
+ * @param {number} from
+ * @returns {number}
+ * @requires !Number.isNaN(to)
+ * @requires from < 0 || from > 0
+ * @ensures Math.abs(result) === Math.abs(to)
+ * @ensures from > 0 || result <= 0
+ * @ensures from < 0 || result >= 0
  */
 export function copySign (to, from) {
 	return Math.sign(to) === Math.sign(from) ? to : -to;
@@ -158,6 +193,14 @@ export function spow (base, exp) {
  * Perform a divide, but return zero if the denominator is zero
  * @param {number} n The numerator
  * @param {number} d The denominator
+ */
+/**
+ * VerifyScript contract.
+ * @param {number} n
+ * @param {number} d
+ * @returns {number}
+ * @ensures d !== 0 || Object.is(result, 0)
+ * @ensures d === 0 || Object.is(result, n / d)
  */
 export function zdiv (n, d) {
 	return d === 0 ? 0 : n / d;
