@@ -8,6 +8,12 @@ const white = WHITES.D65;
 const ε = 216 / 24389; // 6^3/29^3 == (24/116)^3
 const κ = 24389 / 27; // 29^3/3^3
 
+/**
+ * @param {number} y
+ * @returns {number}
+ * @requires 0 <= y && y <= 1
+ * @ensures y !== 0 || result === 0
+ */
 function toLstar (y) {
 	// Convert XYZ Y to L*
 
@@ -15,6 +21,13 @@ function toLstar (y) {
 	return 116.0 * fy - 16.0;
 }
 
+/**
+ * @param {number} lstar
+ * @returns {number}
+ * @requires 0 <= lstar && lstar <= 100
+ * @ensures lstar !== 0 || result === 0
+ * @ensures result >= 0
+ */
 function fromLstar (lstar) {
 	// Convert L* back to XYZ Y
 

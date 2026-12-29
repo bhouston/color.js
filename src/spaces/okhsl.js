@@ -113,18 +113,33 @@ export function toe (x) {
  * Inverse toe function for L_r
  * @param {number} x
  */
+/**
+ * @param {number} x
+ * @returns {number}
+ * @requires 0 <= x && x <= 1
+ * @ensures x !== 0 || result === 0
+ */
 export function toeInv (x) {
-	return (x ** 2 + K1 * x) / (K3 * (x + K2));
+	return (Math.pow(x, 2) + K1 * x) / (K3 * (x + K2));
 }
 
 /**
  * @param {readonly [number, number]} cusp
  * @returns {[number, number]}
  */
+/**
+ * @param {readonly number[]} cusp
+ * @returns {number[]}
+ * @requires cusp.length === 2
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], cusp[1] / cusp[0])
+ * @ensures Object.is(result[1], cusp[1] / (1 - cusp[0]))
+ */
 export function toSt (cusp) {
 	// To ST.
 
-	let [l, c] = cusp;
+	const l = cusp[0];
+	const c = cusp[1];
 	return [c / l, c / (1 - l)];
 }
 

@@ -128,6 +128,14 @@ export default function multiplyMatrices (A, B) {
  * @param {Vector3} b
  * @returns {number}
  */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number}
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(result, b[0] * a[0] + b[1] * a[1] + b[2] * a[2])
+ */
 function dot3 (a, b) {
 	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }

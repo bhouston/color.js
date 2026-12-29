@@ -42,6 +42,14 @@ const m_b0 = fromXYZ_M[2][0];
 const m_b1 = fromXYZ_M[2][1];
 const m_b2 = fromXYZ_M[2][2];
 
+/**
+ * @param {number} slope
+ * @param {number} intercept
+ * @param {number} angle
+ * @returns {number}
+ * @requires -7 <= angle && angle <= 7
+ * @ensures Number.isNaN(result) || result >= 0
+ */
 function distanceFromOriginAngle (slope, intercept, angle) {
 	const d = intercept / (Math.sin(angle) - slope * Math.cos(angle));
 	return d < 0 ? Infinity : d;

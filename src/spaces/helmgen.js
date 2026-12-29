@@ -101,6 +101,12 @@ function depcubicFwd (x) {
 	return y;
 }
 
+/**
+ * @param {number} y
+ * @returns {number}
+ * @ensures y !== 0 || result === 0
+ * @ensures y !== 1 || result === 1.021
+ */
 function depcubicInv (y) {
 	return y * y * y + ALPHA * y;
 }

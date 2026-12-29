@@ -25,13 +25,27 @@ const loBoWoffset = 0.027;
 const scaleWoB = 1.14;
 const loWoBoffset = 0.027;
 
+/**
+ * @param {number} Y
+ * @returns {number}
+ * @requires 0 <= Y && Y <= 1
+ * @ensures result >= Y
+ * @ensures Y < 0.022 || result === Y
+ */
 function fclamp (Y) {
 	if (Y >= blkThrs) {
 		return Y;
 	}
-	return Y + (blkThrs - Y) ** blkClmp;
+	return Y + Math.pow(blkThrs - Y, blkClmp);
 }
 
+/**
+ * @param {number} val
+ * @returns {number}
+ * @requires -1 <= val && val <= 1
+ * @ensures -1 <= result && result <= 1
+ * @ensures val !== 0 || result === 0
+ */
 function linearize (val) {
 	let sign = val < 0 ? -1 : 1;
 	let abs = Math.abs(val);

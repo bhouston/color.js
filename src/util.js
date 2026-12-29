@@ -97,6 +97,14 @@ export function toPrecision (n, precision) {
  * @param {number} p
  * @returns {number | null}
  */
+/**
+ * @param {number | null} start
+ * @param {number | null} end
+ * @param {number} p
+ * @returns {number | null}
+ * @ensures start !== null || Object.is(result, end)
+ * @ensures end !== null || start === null || Number.isNaN(start) || Object.is(result, start)
+ */
 export function interpolate (start, end, p) {
 	if (isNone(start) || isNaN(start)) {
 		return end;
@@ -185,8 +193,18 @@ export function copySign (to, from) {
  * @param {number} base The base number
  * @param {number} exp The exponent
  */
+/**
+ * @param {number} base
+ * @param {number} exp
+ * @returns {number}
+ * @requires base !== 0
+ * @requires -1 <= base && base <= 1
+ * @requires 0 < exp && exp <= 4
+ * @ensures base < 0 || result >= 0
+ * @ensures base > 0 || result <= 0
+ */
 export function spow (base, exp) {
-	return copySign(Math.abs(base) ** exp, base);
+	return copySign(Math.pow(Math.abs(base), exp), base);
 }
 
 /**
@@ -213,6 +231,16 @@ export function zdiv (n, d) {
  * @param {number} value - value to find insertion point for
  * @param {number} lo - used to specify a the low end of a subset of the list
  * @param {number} hi - used to specify a the high end of a subset of the list
+ */
+/**
+ * @param {readonly number[]} arr
+ * @param {number} value
+ * @param {int} lo
+ * @param {int} hi
+ * @returns {int}
+ * @requires 0 <= lo && lo <= hi && hi <= arr.length
+ * @requires arr.length <= 1073741823
+ * @ensures 0 <= result && result <= arr.length
  */
 export function bisectLeft (arr, value, lo = 0, hi = arr.length) {
 	while (lo < hi) {
