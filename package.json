@@ -58,6 +58,8 @@
 		"test": "tests"
 	},
 	"scripts": {
+		"vsc": "vsc",
+		"verify": "vsc",
 		"test": "npx htest ./test",
 		"eslint": "eslint .",
 		"typecheck:types": "tsc --noEmit -p types/tsconfig.json",
@@ -129,7 +131,8 @@
 		"typedoc": "^0.26.11",
 		"typedoc-plugin-rename-defaults": "^0.7.3",
 		"typescript": "^5.5.4",
-		"typescript-eslint": "latest"
+		"typescript-eslint": "latest",
+		"verifyscript": "0.0.24"
 	},
 	"sideEffects": [
 		"./src/index.js",
