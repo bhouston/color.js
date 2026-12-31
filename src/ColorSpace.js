@@ -31,20 +31,24 @@ export default class ColorSpace {
 		}
 
 		if (options.rgbGamut) {
+			/** @type {import("./RGBColorSpace.js").default | undefined} */
 			this.rgbGamut = options.rgbGamut;
 		}
 
 		if (options.linearGamut) {
+			/** @type {import("./RGBColorSpace.js").default | undefined} */
 			this.linearGamut = options.linearGamut;
 		}
 
 		if (this.base) {
 			// Keep a subclass's own methods if the options don't override them
 			if (options.fromBase) {
+				/** @type {((coords: import("./color.js").Coords) => number[]) | undefined} */
 				this.fromBase = options.fromBase;
 			}
 
 			if (options.toBase) {
+				/** @type {((coords: import("./color.js").Coords) => number[]) | undefined} */
 				this.toBase = options.toBase;
 			}
 		}
@@ -109,9 +113,11 @@ export default class ColorSpace {
 
 		// Matrices used by this color space, exposed so that consumer code
 		// can reuse them instead of duplicating the data. E.g. `this.M.toXYZ`.
+		/** @type {Record<string, import("./types.js").Matrix3x3> | undefined} */
 		this.M = options.M ?? {};
 
 		// Other stuff
+		/** @type {string | undefined} */
 		this.referred = options.referred;
 
 		// Compute ancestors and store them, since they will never change
