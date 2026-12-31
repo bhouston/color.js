@@ -1,6 +1,6 @@
 # VerifyScript study of Color.js
 
-This study checks the annotated JavaScript functions in isolation. Other functions and their calls are outside the proofs.
+This study checks the annotated JavaScript functions and methods in isolation. Other functions and their calls are outside the proofs.
 
 Rounding lost small values, sign copying mishandled zero, and binary search overflowed at large offsets. Run `node verifyscript-repro.mjs` with Node 24 or newer to reproduce the observed behavior. The script passes when it observes the bug.
 

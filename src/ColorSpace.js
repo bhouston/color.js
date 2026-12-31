@@ -16,7 +16,9 @@ const ε = 0.000075;
  */
 export default class ColorSpace {
 	constructor (options) {
+		/** @type {string} */
 		this.id = options.id;
+		/** @type {string} */
 		this.name = options.name;
 		this.base = options.base ? ColorSpace.get(options.base) : null;
 		this.aliases = options.aliases;
@@ -289,6 +291,10 @@ export default class ColorSpace {
 		return space.to(this, coords);
 	}
 
+	/**
+	 * @returns {string}
+	 * @ensures result.length >= 3
+	 */
 	toString () {
 		return `${this.name} (${this.id})`;
 	}

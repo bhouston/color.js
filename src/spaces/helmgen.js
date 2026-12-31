@@ -87,6 +87,12 @@ const PW_N = PW_L_IN.length;
 
 // ── Depressed cubic: y³ + αy = x ──────────────────────────────────
 
+/**
+ * @param {number} x
+ * @returns {number}
+ * @requires 0 <= x && x <= 1e3
+ * @ensures x !== 0 || result === 0
+ */
 function depcubicFwd (x) {
 	let t = x / (2 * S3);
 	let y = 2 * S * Math.sinh(Math.asinh(t) / 3);
@@ -113,6 +119,13 @@ function depcubicInv (y) {
 
 // ── L-gated hue enrichment ─────────────────────────────────────────
 
+/**
+ * @param {number} L
+ * @returns {number}
+ * @requires Number.isFinite(L)
+ * @ensures result >= 0
+ * @ensures L > 0.37 || result === 0
+ */
 function enrichGate (L) {
 	let t = Math.max(0, Math.min(1, (L - ENR_LLO) / (ENR_LHI - ENR_LLO)));
 	return Math.sin(Math.PI * t) ** 2;

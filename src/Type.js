@@ -2,7 +2,9 @@ import { serializeNumber, mapRange, isInstance } from "./util.js";
 
 export default class Type {
 	// Class properties - declared here so that type inference works
+	/** @type {string | undefined} */
 	type;
+	/** @type {any} */
 	coordMeta;
 	coordRange;
 	/** @type {[number, number]} */
@@ -54,6 +56,11 @@ export default class Type {
 		return null;
 	}
 
+	/**
+	 * @returns {string}
+	 * @ensures result === '%' || result === 'deg' || result === ''
+	 * @ensures this.type !== '<angle>' || result === 'deg'
+	 */
 	get unit () {
 		if (this.type === "<percentage>") {
 			return "%";

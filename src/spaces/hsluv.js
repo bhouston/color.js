@@ -87,6 +87,13 @@ export function calculateBoundingLines (l) {
 	};
 }
 
+/**
+ * @param {{ r0s: number, r0i: number, r1s: number, r1i: number, g0s: number, g0i: number, g1s: number, g1i: number, b0s: number, b0i: number, b1s: number, b1i: number }} lines
+ * @param {number} h
+ * @returns {number}
+ * @requires 0 <= h && h <= 360
+ * @ensures Number.isNaN(result) || result >= 0
+ */
 function calcMaxChromaHsluv (lines, h) {
 	const hueRad = (h / 360) * Math.PI * 2;
 	const r0 = distanceFromOriginAngle(lines.r0s, lines.r0i, hueRad);

@@ -122,6 +122,15 @@ export function interpolate (start, end, p) {
  * @param {number} end
  * @param {number} value
  */
+/**
+ * @param {number} start
+ * @param {number} end
+ * @param {number} value
+ * @returns {number}
+ * @requires Math.abs(start) <= 1e6 && Math.abs(end) <= 1e6 && start !== end
+ * @ensures value !== start || result === 0
+ * @ensures value !== end || result === 1
+ */
 export function interpolateInv (start, end, value) {
 	return (value - start) / (end - start);
 }

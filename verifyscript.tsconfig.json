@@ -7,6 +7,8 @@
   },
   "files": [
     "src/angles.js",
+    "src/ColorSpace.js",
+    "src/Type.js",
     "src/deltas.js",
     "src/spaces/okhsl.js",
     "src/util.js",
@@ -15,6 +17,7 @@
     "src/multiply-matrices.js",
     "src/spaces/hct.js",
     "src/spaces/helmgen.js",
+    "src/spaces/hpluv.js",
     "src/spaces/hsluv.js"
   ]
 }
