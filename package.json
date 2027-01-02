@@ -132,7 +132,7 @@
 		"typedoc-plugin-rename-defaults": "^0.7.3",
 		"typescript": "^5.5.4",
 		"typescript-eslint": "latest",
-		"verifyscript": "0.0.24"
+		"verifyscript": "0.0.26"
 	},
 	"sideEffects": [
 		"./src/index.js",
