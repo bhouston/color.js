@@ -44,6 +44,12 @@ export function serializeNumber (n, { precision = 16, unit }) {
  * @param {any} n - Value to check
  * @returns {n is null}
  */
+/**
+ * VerifyScript contract.
+ * @param {unknown} n
+ * @returns {n is null}
+ * @ensures result === (n === null)
+ */
 export function isNone (n) {
 	return n === null;
 }
@@ -52,6 +58,13 @@ export function isNone (n) {
  * Replace none values with 0
  * @param {number | null} n
  * @returns {number}
+ */
+/**
+ * VerifyScript contract.
+ * @param {number | null} n
+ * @returns {number}
+ * @ensures n !== null || result === 0
+ * @ensures n === null || Object.is(result, n)
  */
 export function skipNone (n) {
 	return isNone(n) ? 0 : n;
@@ -84,6 +97,14 @@ export function toPrecision (n, precision) {
  * @param {number} p
  * @returns {number | null}
  */
+/**
+ * @param {number | null} start
+ * @param {number | null} end
+ * @param {number} p
+ * @returns {number | null}
+ * @ensures start !== null || Object.is(result, end)
+ * @ensures end !== null || start === null || Number.isNaN(start) || Object.is(result, start)
+ */
 export function interpolate (start, end, p) {
 	if (isNone(start) || isNaN(start)) {
 		return end;
@@ -100,6 +121,15 @@ export function interpolate (start, end, p) {
  * @param {number} start
  * @param {number} end
  * @param {number} value
+ */
+/**
+ * @param {number} start
+ * @param {number} end
+ * @param {number} value
+ * @returns {number}
+ * @requires Math.abs(start) <= 1e6 && Math.abs(end) <= 1e6 && start !== end
+ * @ensures value !== start || result === 0
+ * @ensures value !== end || result === 1
  */
 export function interpolateInv (start, end, value) {
 	return (value - start) / (end - start);
@@ -132,6 +162,17 @@ export function mapRange (from, to, value) {
  * @param {number} val the value to return if it is between min and max
  * @param {number} max maximum value to return
  */
+/**
+ * VerifyScript contract.
+ * @param {number} min
+ * @param {number} val
+ * @param {number} max
+ * @returns {number}
+ * @requires min <= max
+ * @requires !Number.isNaN(val)
+ * @ensures min <= result && result <= max
+ * @ensures val < min || val > max || result === val
+ */
 export function clamp (min, val, max) {
 	return Math.max(Math.min(max, val), min);
 }
@@ -140,6 +181,17 @@ export function clamp (min, val, max) {
  * Copy sign of one value to another.
  * @param {number} to - Number to copy sign to
  * @param {number} from - Number to copy sign from
+ */
+/**
+ * VerifyScript contract.
+ * @param {number} to
+ * @param {number} from
+ * @returns {number}
+ * @requires !Number.isNaN(to)
+ * @requires from < 0 || from > 0
+ * @ensures Math.abs(result) === Math.abs(to)
+ * @ensures from > 0 || result <= 0
+ * @ensures from < 0 || result >= 0
  */
 export function copySign (to, from) {
 	return Math.sign(to) === Math.sign(from) ? to : -to;
@@ -150,14 +202,32 @@ export function copySign (to, from) {
  * @param {number} base The base number
  * @param {number} exp The exponent
  */
+/**
+ * @param {number} base
+ * @param {number} exp
+ * @returns {number}
+ * @requires base !== 0
+ * @requires -1 <= base && base <= 1
+ * @requires 0 < exp && exp <= 4
+ * @ensures base < 0 || result >= 0
+ * @ensures base > 0 || result <= 0
+ */
 export function spow (base, exp) {
-	return copySign(Math.abs(base) ** exp, base);
+	return copySign(Math.pow(Math.abs(base), exp), base);
 }
 
 /**
  * Perform a divide, but return zero if the denominator is zero
  * @param {number} n The numerator
  * @param {number} d The denominator
+ */
+/**
+ * VerifyScript contract.
+ * @param {number} n
+ * @param {number} d
+ * @returns {number}
+ * @ensures d !== 0 || Object.is(result, 0)
+ * @ensures d === 0 || Object.is(result, n / d)
  */
 export function zdiv (n, d) {
 	return d === 0 ? 0 : n / d;
@@ -170,6 +240,16 @@ export function zdiv (n, d) {
  * @param {number} value - value to find insertion point for
  * @param {number} lo - used to specify a the low end of a subset of the list
  * @param {number} hi - used to specify a the high end of a subset of the list
+ */
+/**
+ * @param {readonly number[]} arr
+ * @param {number} value
+ * @param {int} lo
+ * @param {int} hi
+ * @returns {int}
+ * @requires 0 <= lo && lo <= hi && hi <= arr.length
+ * @requires arr.length <= 1073741823
+ * @ensures 0 <= result && result <= arr.length
  */
 export function bisectLeft (arr, value, lo = 0, hi = arr.length) {
 	while (lo < hi) {

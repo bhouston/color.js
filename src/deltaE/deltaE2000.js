@@ -16,6 +16,13 @@ const π = Math.PI;
 const r2d = 180 / π;
 const d2r = π / 180;
 
+/**
+ * @param {number} x
+ * @returns {number}
+ * @ensures x !== 0 || result === 0
+ * @ensures x !== 1 || result === 1
+ * @ensures x !== -1 || result === -1
+ */
 function pow7 (x) {
 	// Faster than x ** 7 or Math.pow(x, 7)
 

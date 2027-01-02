@@ -5,6 +5,11 @@ import * as util from "./util.js";
  * @param {number} angle
  * @returns {number}
  */
+/**
+ * @param {int} angle
+ * @returns {int}
+ * @ensures 0 <= result && result < 360
+ */
 export function constrain (angle) {
 	if (typeof angle !== "number") {
 		return angle;

@@ -42,6 +42,14 @@ const m_b0 = fromXYZ_M[2][0];
 const m_b1 = fromXYZ_M[2][1];
 const m_b2 = fromXYZ_M[2][2];
 
+/**
+ * @param {number} slope
+ * @param {number} intercept
+ * @param {number} angle
+ * @returns {number}
+ * @requires -7 <= angle && angle <= 7
+ * @ensures Number.isNaN(result) || result >= 0
+ */
 function distanceFromOriginAngle (slope, intercept, angle) {
 	const d = intercept / (Math.sin(angle) - slope * Math.cos(angle));
 	return d < 0 ? Infinity : d;
@@ -79,6 +87,13 @@ export function calculateBoundingLines (l) {
 	};
 }
 
+/**
+ * @param {{ r0s: number, r0i: number, r1s: number, r1i: number, g0s: number, g0i: number, g1s: number, g1i: number, b0s: number, b0i: number, b1s: number, b1i: number }} lines
+ * @param {number} h
+ * @returns {number}
+ * @requires 0 <= h && h <= 360
+ * @ensures Number.isNaN(result) || result >= 0
+ */
 function calcMaxChromaHsluv (lines, h) {
 	const hueRad = (h / 360) * Math.PI * 2;
 	const r0 = distanceFromOriginAngle(lines.r0s, lines.r0i, hueRad);

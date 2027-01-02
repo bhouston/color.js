@@ -44,10 +44,23 @@ const m_b0 = fromXYZ_M[2][0];
 const m_b1 = fromXYZ_M[2][1];
 const m_b2 = fromXYZ_M[2][2];
 
+/**
+ * @param {number} slope
+ * @param {number} intercept
+ * @returns {number}
+ * @requires Math.abs(slope) <= 1e6 && Math.abs(intercept) <= 1e6
+ * @ensures 0 <= result && result <= Math.abs(intercept)
+ */
 function distanceFromOrigin (slope, intercept) {
 	return Math.abs(intercept) / Math.sqrt(Math.pow(slope, 2) + 1);
 }
 
+/**
+ * @param {{ r0s: number, r0i: number, r1s: number, r1i: number, g0s: number, g0i: number, g1s: number, g1i: number, b0s: number, b0i: number, b1s: number, b1i: number }} lines
+ * @returns {number}
+ * @requires Math.abs(lines.r0s) <= 1e6 && Math.abs(lines.r0i) <= 1e6 && Math.abs(lines.r1s) <= 1e6 && Math.abs(lines.r1i) <= 1e6 && Math.abs(lines.g0s) <= 1e6 && Math.abs(lines.g0i) <= 1e6 && Math.abs(lines.g1s) <= 1e6 && Math.abs(lines.g1i) <= 1e6 && Math.abs(lines.b0s) <= 1e6 && Math.abs(lines.b0i) <= 1e6 && Math.abs(lines.b1s) <= 1e6 && Math.abs(lines.b1i) <= 1e6
+ * @ensures 0 <= result && result <= Math.abs(lines.r0i)
+ */
 function calcMaxChromaHpluv (lines) {
 	let r0 = distanceFromOrigin(lines.r0s, lines.r0i);
 	let r1 = distanceFromOrigin(lines.r1s, lines.r1i);

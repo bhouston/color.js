@@ -2,7 +2,6 @@ import getColor from "./getColor.js";
 import ColorSpace from "./ColorSpace.js";
 import to from "./to.js";
 import { adjust } from "./angles.js";
-import { isNone } from "./util.js";
 
 /** @import { ColorTypes } from "./types.js" */
 
@@ -45,8 +44,15 @@ export default function deltas (c1, c2, { space, hue = "shorter" } = {}) {
 	return { space: /** @type {ColorSpace} */ (space), coords, alpha };
 }
 
+/**
+ * @param {number | null} c1
+ * @param {number | null} c2
+ * @returns {number | null}
+ * @ensures (result === null) === (c1 === null && c2 === null)
+ * @ensures (c1 === null) === (c2 === null) || result === 0
+ */
 function subtractCoords (c1, c2) {
-	if (isNone(c1) || isNone(c2)) {
+	if (c1 === null || c2 === null) {
 		return c1 === c2 ? null : 0;
 	}
 
